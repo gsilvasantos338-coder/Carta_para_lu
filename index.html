@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Natal</title>
+<meta name="claude:search" content="Cartão de Natal animado com uma carta escrita no centro. Fundo vermelho com neve caindo, enfeites dourados balançando, luzes piscando, guirlanda, Papai Noel, uma garota de roupa de Natal e renas. Parece um cartão digital ou cartão-postal de fim de ano.">
+<style>
+:root{--gold:#e8c170;--gold-d:#b8862e;--paper:#fdf3dc;--paper2:#f3e0b4;--ink:#5a1a1a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#7a0000;font-family:Georgia,"Times New Roman",serif}
+body{background:radial-gradient(ellipse at 45% 45%,#cf0000 0%,#a80000 42%,#740000 80%,#5c0000 100%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gb" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e8c170"/><stop offset="1" stop-color="#a87420"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<style>
+.scene{position:fixed;inset:0;overflow:hidden}
+.sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 2px rgba(255,220,130,.7);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl);opacity:0}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.3)}}
+.lights{position:absolute;top:0;right:0;width:30vw;max-width:300px;height:100%;pointer-events:none}
+.lights path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:.1 9;vector-effect:non-scaling-stroke;animation:flow 14s linear infinite,glow 2.4s ease-in-out infinite}
+.lights path:nth-child(2){animation-duration:18s,3.1s;animation-direction:reverse,normal}
+@keyframes flow{to{stroke-dashoffset:-180}}
+@keyframes glow{0%,100%{opacity:.45}50%{opacity:1}}
+</style>
+<div class="scene" id="scene">
+  <div class="sparkles" id="sparkles"></div>
+  <svg class="lights" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M20 0 C 70 150, 0 300, 60 450 S 95 700, 45 860 S 30 960, 35 1000"/>
+    <path d="M35 0 C 90 200, 40 380, 85 520 S 20 780, 70 900 S 60 980, 62 1000"/>
+  </svg>
+</div>
+
+<style>
+.hang{position:absolute;top:-2px;width:0;transform-origin:50% 0;animation:sway var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.hang i{display:block;width:1px;height:var(--len);background:linear-gradient(rgba(232,193,112,.5),var(--gold))}
+.hang svg{display:block;width:var(--s);height:auto;margin-left:calc(var(--s) / -2);filter:drop-shadow(0 0 5px rgba(255,210,120,.55))}
+@keyframes sway{0%,100%{transform:rotate(calc(var(--a) * -1))}50%{transform:rotate(var(--a))}}
+.gold{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="scene" id="ornaments"></div>
+
+<style>
+.garland{position:fixed;top:0;left:0;width:min(34vw,230px);height:auto;transform-origin:0 0;animation:garlandSway 6s ease-in-out infinite,lit 2.6s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes garlandSway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+@keyframes lit{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22) saturate(1.1)}}
+.hill{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:2;pointer-events:none}
+.hill svg{width:120%;height:100%;display:block;margin-left:-10%;animation:drift 9s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(-2%)}50%{transform:translateX(2%)}}
+.char{position:fixed;bottom:12px;height:auto;transform-origin:50% 100%;pointer-events:none;z-index:3}
+.char.girl{left:0;width:min(30vw,170px);animation:bob 3.2s ease-in-out infinite}
+.char.santa{left:min(27vw,150px);width:min(26vw,150px);animation:bob 2.8s ease-in-out -1s infinite}
+.char.pet{right:min(5vw,40px);left:auto;width:min(26vw,135px);bottom:14px;filter:drop-shadow(0 6px 8px rgba(40,0,0,.5));transform-origin:50% 100%;animation:hop 2.6s ease-in-out infinite}
+@keyframes hop{0%,55%,100%{transform:translateY(0) scale(1,1)}62%{transform:translateY(0) scale(1.06,.93)}75%{transform:translateY(-22px) scale(.97,1.04)}88%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+</style>
+<img class="garland" src="garland.png" alt="">
+<div class="hill" aria-hidden="true">
+  <svg viewBox="0 0 1200 70" preserveAspectRatio="none">
+    <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b00000"/><stop offset="1" stop-color="#5a0000"/></linearGradient></defs>
+    <path d="M0 38 C 200 10, 400 60, 650 34 S 1000 6, 1200 30 V70 H0Z" fill="url(#hg)"/>
+    <path d="M0 38 C 200 10, 400 60, 650 34 S 1000 6, 1200 30" fill="none" stroke="#e8c170" stroke-width="2"/>
+    <path d="M0 48 C 250 24, 450 68, 700 44 S 1000 22, 1200 44" fill="none" stroke="#e8c170" stroke-opacity=".45" stroke-width="1.5"/>
+  </svg>
+</div>
+<img class="char girl" src="girl.png" alt="">
+<img class="char santa" src="santa.png" alt="">
+<img class="char pet" src="pet.png" alt="">
+
+<style>
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:max(86px,12dvh) 0 max(150px,19dvh);z-index:5;pointer-events:none;transition:padding .4s}
+body.open .stage{padding:max(14px,2.5dvh) 0}
+.shade{position:fixed;inset:0;z-index:4;background:rgba(50,0,0,.5);opacity:0;pointer-events:none;transition:opacity .5s}
+body.open .shade{opacity:1;pointer-events:auto}
+body.open #snow{opacity:.55}
+.letter{display:none;pointer-events:auto;width:min(92vw,620px);max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(160deg,var(--paper) 0%,var(--paper2) 100%);color:var(--ink);
+  border:2px solid var(--gold);border-radius:14px;padding:22px 22px 8px;
+  box-shadow:0 0 0 6px rgba(232,193,112,.18),0 18px 50px rgba(40,0,0,.55),0 0 40px rgba(255,200,110,.25);
+  animation:appear .7s ease-out both;
+  font-style:italic;font-size:clamp(15.5px,4.2vw,18px);line-height:1.62;scrollbar-width:thin;scrollbar-color:var(--gold-d) transparent}
+.letter p{margin:0 0 1em;text-wrap:pretty}
+.letter .top{text-align:center;color:var(--gold-d);font-style:normal;letter-spacing:.5em;font-size:15px;margin-bottom:.9em}
+.letter .sign{text-align:center;color:var(--gold-d);font-style:normal;margin:.2em 0 .4em}
+.letter::after{content:"";position:sticky;bottom:-8px;display:block;height:30px;margin-top:-6px;background:linear-gradient(rgba(243,224,180,0),var(--paper2) 85%);pointer-events:none}
+@keyframes appear{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+body.open .letter{display:block}
+.letter.closing{animation:leave .45s ease-in both}
+@keyframes leave{to{opacity:0;transform:translateY(30px) scale(.94)}}
+.closebtn{display:block;margin:.4em auto 1.2em;padding:11px 28px;border-radius:999px;border:1.5px solid var(--gold-d);background:linear-gradient(#c40f0f,#8f0000);color:#ffe9b0;font:italic 16px Georgia,serif;cursor:pointer;box-shadow:0 4px 14px rgba(90,0,0,.4)}
+.closebtn:active{transform:scale(.96)}
+
+.envwrap{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:26px;animation:envIn 1s ease-out both}
+body.open .envwrap{display:none}
+.envwrap.back{animation:envIn .9s ease-out both}
+@keyframes envIn{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+.env{position:relative;width:min(76vw,340px);aspect-ratio:1.45;border:0;padding:0;background:none;cursor:pointer;perspective:900px;animation:floaty 4.5s ease-in-out infinite;filter:drop-shadow(0 16px 24px rgba(40,0,0,.55)) drop-shadow(0 0 22px rgba(255,200,110,.3));-webkit-tap-highlight-color:transparent}
+.env>*{position:absolute;left:0;width:100%}
+.env-back{top:0;height:100%;border-radius:8px;background:#e9d09a;border:1.5px solid var(--gold)}
+.env-paper{left:6%;width:88%;top:6%;height:80%;border-radius:5px;background:var(--paper);transition:transform .7s ease .25s;z-index:2}
+.env-front{top:0;height:100%;border-radius:8px;z-index:3;background:linear-gradient(170deg,#fbebc4,#efd9a0);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-front::after{content:"Para você  ❄";position:absolute;left:0;right:0;bottom:11%;text-align:center;font:italic clamp(16px,4.6vw,20px) Georgia,serif;color:#8a1c1c}
+.env-flap{top:0;height:56%;z-index:4;transform-origin:50% 0;background:linear-gradient(#f3dca4,#e3c581);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:8px 8px 0 0;transition:transform .65s ease,z-index 0s .32s}
+.env-seal{top:56%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;z-index:5;background:radial-gradient(circle at 35% 30%,#ff5a4a,#b00000 70%);box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,220,150,.5);display:grid;place-items:center;color:#ffe3a0;font-size:21px;transition:opacity .3s}
+.envwrap.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.envwrap.opening .env-seal{opacity:0}
+.envwrap.opening .env-paper{transform:translateY(-34%)}
+.hint{font-style:italic;color:#ffe3a0;font-size:16px;letter-spacing:.04em;text-shadow:0 0 12px rgba(255,200,110,.7);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+</style>
+<div class="shade" id="shade"></div>
+<main class="stage">
+  <div class="envwrap" id="envwrap">
+    <button class="env" id="env" type="button" aria-label="Abrir a carta">
+      <div class="env-back"></div>
+      <div class="env-paper"></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">❄</div>
+    </button>
+    <div class="hint">Toque para abrir</div>
+  </div>
+  <article class="letter" id="letter" tabindex="-1" aria-label="Carta">
+    <div class="top">❄ ✦ ❄</div>
+    <p>Oi. Antes de qualquer coisa, quero te desejar um feliz Natal e um maravilhoso Ano Novo. Espero que você esteja bem e que a vida esteja sendo gentil com você. Que esse novo ano traga novas oportunidades, realizações, momentos felizes e tudo aquilo que seu coração deseja. Espero, de verdade, que você consiga alcançar seus sonhos, encontrar novos motivos para sorrir e viver coisas que talvez um dia tenha imaginado. Você merece uma vida bonita, repleta de felicidade e de pessoas que saibam reconhecer o quanto você é especial.</p>
+    <p>Talvez você não esperasse receber uma mensagem minha, e talvez eu nem devesse estar escrevendo isso. Mas existem algumas coisas que continuam guardadas aqui dentro, sentimentos que, mesmo depois de tanto tempo, ainda não encontrei uma maneira de simplesmente deixar para trás.</p>
+    <p>Eu sinto sua falta todos os dias. E, por mais que o tempo tenha passado, por mais que a distância tenha se tornado parte da nossa realidade, existe uma parte de mim que ainda gostaria que tudo tivesse sido diferente. Eu queria que tivesse dado certo. Queria que tivéssemos conseguido superar nossas dificuldades, encontrado uma maneira de permanecer juntos e construído tudo aquilo que um dia imaginamos. Eu fiz de tudo para que desse certo, ou pelo menos tentei fazer tudo aquilo que estava ao meu alcance.</p>
+    <p>Eu me culpo todos os dias por não ter sido suficiente para você. Por não ter conseguido ser aquilo que você precisava, por todas as minhas imperfeições, inseguranças e limitações. Às vezes, penso que um garoto tão vazio e imperfeito como eu jamais seria digno de alguém como você. Alguém que, aos meus olhos, sempre foi um anjo. Talvez eu nunca tenha conseguido enxergar em mim aquilo que você merecia encontrar.</p>
+    <p>No fim, acho que sempre soube que daria errado. Talvez uma parte de mim já percebesse que nossos caminhos acabariam se separando, mas eu continuei. Continuei porque acreditava em nós, porque tinha esperança e porque sabia que nada, absolutamente nada que não viesse de você mesma, seria capaz de destruir aquilo que eu sentia. Talvez esse tenha sido o meu maior erro: ter acreditado tanto em algo que já não dependia somente de mim.</p>
+    <p>Mas acredito que chegou a hora de respeitar a distância que existe entre nós. Essa é a última vez que você me vê tentando me aproximar, a última vez que apareço em sua vida trazendo sentimentos que talvez já não tenham mais lugar nela. Não quero atrapalhar sua caminhada, muito menos fazer com que você se sinta obrigada a responder ou corresponder a qualquer coisa. Depois disso, quero que você possa seguir sua vida tranquilamente, sem precisar se preocupar com a possibilidade de eu aparecer novamente.</p>
+    <p>E, mesmo dizendo tudo isso, confesso que existe uma pequena esperança que não consigo abandonar completamente. Gosto de pensar que talvez, em algum destino muito distante, em algum momento que nenhum de nós poderia imaginar, nossos caminhos possam se cruzar novamente. Quem sabe um dia eu possa olhar para você, sorrir, receber um sorriso de volta e perceber que, apesar de tudo o que aconteceu, ainda existe alguma possibilidade de recomeçar. Talvez em outra fase da vida, com outras versões de nós mesmos, mais maduros, mais preparados e sem os mesmos erros de antes. Não sei se esse dia algum dia chegará, mas seria bonito se chegasse.</p>
+    <p>Até lá, espero que você seja feliz. Que encontre tudo aquilo que procura e que nunca lhe faltem motivos para sorrir. Obrigado por ter feito parte da minha história, pelos momentos que vivemos e por tudo aquilo que, mesmo tendo chegado ao fim, ainda guardo com carinho.</p>
+    <p>Cuide-se. E, se algum dia o destino permitir que nossos caminhos se encontrem novamente, espero que possamos sorrir um para o outro sem carregar as dores de tudo aquilo que ficou para trás.</p>
+    <div class="sign">✦ ✦ ✦</div>
+    <button class="closebtn" id="closebtn" type="button">Fechar carta</button>
+  </article>
+</main>
+
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var gold='class="gold"';
+  var SV={
+    bauble:'<svg viewBox="0 0 40 48"><rect x="15" y="0" width="10" height="7" rx="2" fill="#b8862e"/><circle cx="20" cy="29" r="18" fill="url(#gb)"/><ellipse cx="13" cy="22" rx="5" ry="3" fill="#fff" opacity=".5" transform="rotate(-35 13 22)"/></svg>',
+    tree:'<svg viewBox="0 0 60 70"><g '+gold+'><polygon points="30,4 14,26 46,26"/><polygon points="30,18 8,46 52,46"/><polygon points="30,34 2,66 58,66"/><path d="M21 44H39M16 50H44M11 56H49M6 62H54M24 26H36M19 32H41M14 38H46M11 42H49M24 12H36M20 18H40M16 23H44"/></g></svg>',
+    star:'<svg viewBox="0 0 40 40"><polygon '+gold+' points="20,3 25,15 38,15 28,23 32,36 20,28 8,36 12,23 2,15 15,15"/></svg>',
+    bell:'<svg viewBox="0 0 36 40"><path '+gold+' d="M18 4a3 3 0 0 1 3 3c6 1.5 8 7 8 13l3 7H4l3-7c0-6 2-11.5 8-13a3 3 0 0 1 3-3zM14 30a4 4 0 0 0 8 0"/></svg>',
+    flake:(function(){var a='',i;for(i=0;i<6;i++)a+='<path transform="rotate('+(i*60)+')" d="M0 0V-18M0 -12L-4 -16M0 -12L4 -16M0 -6L-3 -9M0 -6L3 -9"/>';return '<svg viewBox="-20 -20 40 40"><g '+gold+'>'+a+'</g></svg>';})()
+  };
+  // tipo, x (%), comprimento do fio (vh), tamanho (px), amplitude (graus), duração (s), atraso (s)
+  var items=[
+    ['star',42,7,26,5,4.2,-1],['flake',52,4,30,4,5.4,-3],['bell',61,11,26,6,3.6,-2],['star',70,6,24,5,4.8,-4],
+    ['bauble',86,17,32,3.5,4.4,-1.5],['tree',94,28,54,3,5.6,-2.5],['bauble',78,34,30,4,4.1,-3.5],
+    ['tree',86,47,50,3.5,5.2,-0.5],['bauble',95,58,32,3,4.6,-2],['tree',90,68,50,3.5,5.8,-4.2],
+    ['flake',72,22,28,4,6,-2.2],['bell',80,52,24,5,3.9,-1.2]
+  ];
+  var host=document.getElementById('ornaments'),h='';
+  items.forEach(function(it){
+    h+='<div class="hang" style="left:'+it[1]+'%;--len:'+it[2]+'vh;--s:'+it[3]+'px;--a:'+it[4]+'deg;--d:'+it[5]+'s;--dl:'+it[6]+'s"><i></i>'+SV[it[0]]+'</div>';
+  });
+  host.innerHTML=h;
+
+  var sp=document.getElementById('sparkles'),s='';
+  for(var i=0;i<46;i++){
+    s+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(2)+'s;--dl:-'+(Math.random()*5).toFixed(2)+'s"></i>';
+  }
+  sp.innerHTML=s;
+
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,D,fl=[];
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function make(){fl=[];var n=W<600?85:160;for(var i=0;i<n;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,s:.5+Math.random()*1.1,p:Math.random()*6.28,w:.4+Math.random()*.8});}
+  function size(){D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);make();}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){
+      var f=fl[i];
+      if(!still){f.y+=f.s*(.55+f.r/3);f.p+=.012*f.w;f.x+=Math.sin(f.p)*.55+.12;}
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      if(f.x>W+6)f.x=-6;
+      x.globalAlpha=.45+f.r/7;x.fillStyle='#fff';
+      x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill();
+    }
+    if(!still)requestAnimationFrame(draw);
+  }
+  size();addEventListener('resize',size);draw();
+})();
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('envwrap'),letter=document.getElementById('letter'),busy=false;
+  function openIt(){
+    if(busy||document.body.classList.contains('open'))return;
+    busy=true;wrap.classList.add('opening');
+    setTimeout(function(){
+      document.body.classList.add('open');letter.scrollTop=0;
+      try{letter.focus({preventScroll:true});}catch(e){}
+      busy=false;
+    },950);
+  }
+  function closeIt(){
+    if(busy||!document.body.classList.contains('open'))return;
+    busy=true;letter.classList.add('closing');
+    setTimeout(function(){
+      document.body.classList.remove('open');letter.classList.remove('closing');
+      wrap.classList.remove('opening');
+      wrap.classList.remove('back');void wrap.offsetWidth;wrap.classList.add('back');
+      busy=false;
+    },450);
+  }
+  document.getElementById('env').addEventListener('click',openIt);
+  document.getElementById('closebtn').addEventListener('click',closeIt);
+  document.getElementById('shade').addEventListener('click',closeIt);
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeIt();});
+})();
+</script>
+</body>
+</html>
